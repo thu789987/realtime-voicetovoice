@@ -10,10 +10,17 @@ class TTS:
     def synthesize(self, text: str) -> np.ndarray:
         if not text.strip():
             return np.array([], dtype=np.int16)
-        chunks = [
-            np.frombuffer(audio_bytes, dtype=np.int16)
-            for audio_bytes in self.voice.synthesize_stream_raw(text)
-        ]
+        # API của piper-tts đổi tên hàm giữa vài phiên bản, thử cả 2 kiểu cho chắc.
+        try:
+            chunks = [
+                np.frombuffer(audio_bytes, dtype=np.int16)
+                for audio_bytes in self.voice.synthesize_stream_raw(text)
+            ]
+        except AttributeError:
+            chunks = [
+                np.frombuffer(chunk.audio_int16_bytes, dtype=np.int16)
+                for chunk in self.voice.synthesize(text)
+            ]
         if not chunks:
             return np.array([], dtype=np.int16)
         return np.concatenate(chunks)

@@ -7,7 +7,7 @@ from telegram.ext import Application, ContextTypes, MessageHandler, filters
 
 from audio_io import play_audio
 from llm_client import LLMClient
-from prompts import SYSTEM_PROMPTS
+from prompts import get_system_prompt
 from tts import TTS
 
 load_dotenv()
@@ -51,7 +51,7 @@ def main() -> None:
         )
 
     language = os.getenv("LANGUAGE", "vi")
-    system_prompt = SYSTEM_PROMPTS.get(language, SYSTEM_PROMPTS["vi"])
+    system_prompt = get_system_prompt(language)
 
     print(f"Đang tải model (ngôn ngữ: {language})...")
     tts = TTS(

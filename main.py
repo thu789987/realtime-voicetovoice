@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 
 from audio_io import play_audio, record_utterance
 from llm_client import LLMClient
-from prompts import SYSTEM_PROMPTS
+from prompts import get_system_prompt
 from stt import STT
 from tts import TTS
 
@@ -13,7 +13,7 @@ load_dotenv()
 
 def main() -> None:
     language = os.getenv("LANGUAGE", "vi")
-    system_prompt = SYSTEM_PROMPTS.get(language, SYSTEM_PROMPTS["vi"])
+    system_prompt = get_system_prompt(language)
 
     print(f"Đang tải model (ngôn ngữ: {language})...")
     stt = STT(

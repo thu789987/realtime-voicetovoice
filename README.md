@@ -174,12 +174,23 @@ voice-bot/
   stt.py            # faster-whisper: giọng -> chữ
   tts.py            # Piper: chữ -> giọng
   llm_client.py     # gọi LM Studio (OpenAI-compatible), vòng lặp tool-calling
-  prompts.py         # system prompt theo ngôn ngữ (dùng chung cho main.py và telegram_bot.py)
+  persona.py         # tính cách + "cuộc đời" hư cấu của bot - sửa trực tiếp file này để đổi nhân vật
+  prompts.py         # ghép persona.py + chỉ dẫn kỹ thuật thành system prompt hoàn chỉnh
   tools/search.py   # tool tra cứu web (DuckDuckGo, không cần API key)
   main.py           # vòng lặp chính, giao tiếp qua mic + loa
   telegram_bot.py    # (tuỳ chọn) giao tiếp qua Telegram, đồng thời đọc ra loa
   models/           # đặt file giọng Piper (.onnx + .onnx.json) vào đây
 ```
+
+## 10. Đặt tính cách / "cuộc đời" cho bot (persona)
+
+Mặc định bot chỉ là "trợ lý giọng nói" chung chung — nếu hỏi kiểu "bạn từng đi xe buýt chưa?" nó dễ trả lời khô khan "tôi là AI nên không có trải nghiệm". Muốn bot **kể chuyện nhất quán** như có nhân vật thật, sửa file [persona.py](persona.py):
+
+- Đổi tên, tuổi, quê quán, tính cách, và **vài kỷ niệm/sự kiện cụ thể** (càng chi tiết, bot kể càng nhất quán, đỡ bịa lung tung mỗi lần hỏi).
+- Có 2 bản `PERSONA_VI` và `PERSONA_EN` tương ứng với biến `LANGUAGE` ở mục 7 — sửa cả 2 nếu dùng song ngữ.
+- Không cần đụng vào `prompts.py` — file đó tự ghép persona với phần chỉ dẫn kỹ thuật (nhắc khi nào dùng tool search), sửa xong `persona.py` là áp dụng ngay lần chạy tiếp theo.
+
+Vì lịch sử hội thoại được giữ trong 1 phiên chạy (`llm_client.py` lưu `self.messages`), bot sẽ tự nhất quán với những gì đã "kể" trước đó **trong cùng 1 lần chạy** `main.py`/`telegram_bot.py` — tắt rồi mở lại thì lịch sử mất, bot có thể kể hơi khác lần trước (đây là giới hạn bình thường, không phải bug).
 
 ## Ghi chú / hướng mở rộng
 
